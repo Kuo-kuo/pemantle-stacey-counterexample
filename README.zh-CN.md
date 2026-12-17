@@ -2,7 +2,7 @@
 
 [English](README.md) · [中文论文](paper/main-zh.pdf) · [英文论文](paper/main-en.pdf) · [Lean 入口](lean/Submission.lean)
 
-本仓库整理了论文与 Lean 4 形式化。原图 $G$ 是连通、度数一致有界的简单图，$G^+$ 由 $G$ 加入一条此前不存在的边得到。康复率取 1，以每条定向边的感染率为参数：
+本仓库整理了论文与 Lean 4 形式化。原图 G 是连通、度数一致有界的简单图。向 G 加入一条此前不存在的边，得到 G⁺。康复率取 1，以每条定向边的感染率为参数：
 
 $$
 \lambda_1(G^+) \le e^{-20} < \frac{51}{50}e^{-20} \le \lambda_1(G).
