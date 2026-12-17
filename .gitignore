@@ -1,0 +1,17 @@
+.lake/
+.lean/
+.lean_packages/
+.verified/
+.verification/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+.DS_Store
+paper/*.log

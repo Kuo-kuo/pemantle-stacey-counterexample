@@ -1,0 +1,81 @@
+name: Lean verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Full Lean audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          toolchain="$(cat lean/lean-toolchain)"
+          version="${toolchain#leanprover/lean4:}"
+          [[ "$toolchain" == "leanprover/lean4:$version" && "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="lean-${version#v}-linux.tar.zst"
+          directory="lean-${version#v}-linux"
+          curl --fail --show-error --silent --location --retry 3 --max-time 900 \
+            "https://github.com/leanprover/lean4/releases/download/$version/$archive" \
+            --output "$RUNNER_TEMP/$archive"
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          printf '%s\n' "$RUNNER_TEMP/$directory/bin" >> "$GITHUB_PATH"
+
+      - name: Compile and audit the proof
+        id: verify
+        shell: bash
+        run: |
+          mkdir -p lean/.verification
+          printf 'Commit: %s\nToolchain: %s\n' "$GITHUB_SHA" "$(cat lean/lean-toolchain)" \
+            > lean/.verification/run.txt
+          start=$SECONDS
+          status=0
+          timeout --kill-after=30s 330m bash lean/verify.sh >lean/.verification/console.log 2>&1 || status=$?
+          printf 'Verification exit code: %s\nVerification time: %s seconds\n' "$status" "$((SECONDS-start))" \
+            >> lean/.verification/run.txt
+          exit "$status"
+
+      - name: Write verification summary
+        if: ${{ always() }}
+        shell: bash
+        env:
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          {
+            printf '## Lean verification\n\nCommit: %s\n\nStatus: **%s**\n\n' "$GITHUB_SHA" "$VERIFY_OUTCOME"
+            if [[ -s lean/.verification/check.log ]]; then
+              sed 's/^/    /' lean/.verification/check.log
+              printf '\n'
+            fi
+            printf 'Download **lean-verification-report** under Artifacts for the complete available logs.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload full verification reports
+        if: ${{ always() && steps.verify.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lean-verification-report
+          path: |
+            lean/.verification/run.txt
+            lean/.verification/console.log
+            lean/.verification/versions.log
+            lean/.verification/build.log
+            lean/.verification/submission.log
+            lean/.verification/kernel.log
+            lean/.verification/statement.log
+            lean/.verification/scope.log
+            lean/.verification/axioms.log
+            lean/.verification/check.log
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

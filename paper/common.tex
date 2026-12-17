@@ -1,0 +1,43 @@
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{iftex}
+\ifdefined\zhpaper
+  \usepackage{fontspec}
+  \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1pt
+  \renewcommand{\figurename}{图}
+  \renewcommand{\refname}{参考文献}
+  \linespread{1.26}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage[protrusion=true,expansion=false]{microtype}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \linespread{1.07}
+\fi
+\usepackage{amsmath,amssymb,mathtools,graphicx,xcolor,fancyhdr,caption,titlesec}
+\definecolor{Ink}{HTML}{183454}
+\definecolor{Sea}{HTML}{006F70}
+\definecolor{Muted}{HTML}{465E78}
+\usepackage[unicode,colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={GPT 6.3 Astra, Kimi 3.1 Pro, Jiang Yike},pdftitle={\papertitle},pdfsubject={Probability theory, contact processes, Lean 4}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{Muted}Pemantle--Stacey\quad / \quad 5.3}
+\fancyhead[R]{\sffamily\footnotesize\color{Muted}\runningtitle}
+\fancyfoot[C]{\small\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Ink}}{\color{Sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{4pt}{5pt}
+\newcommand{\lead}[1]{\par\addvspace{4pt}{\sffamily\bfseries\color{Sea}#1}\par\nobreak}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=Sea},textfont={color=Muted},justification=raggedright,singlelinecheck=false,skip=2pt,labelsep=period}
+\newcommand{\plate}[2]{\par\begin{minipage}{\linewidth}\centering\includegraphics[width=.97\linewidth]{fig/#1.pdf}\captionof{figure}{#2}\end{minipage}\par}
+\raggedbottom

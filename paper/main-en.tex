@@ -1,0 +1,239 @@
+% !TeX program = pdflatex
+\documentclass[12pt,a4paper]{article}
+\def\papertitle{A Single-Edge Counterexample to the Pemantle–Stacey Conjecture}
+\def\displaytitle{A Single-Edge Counterexample to the\\Pemantle--Stacey Conjecture}
+\def\runningtitle{The contact process on a bounded-degree graph}
+\input{common.tex}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{Ink}\fontsize{20}{24}\selectfont\displaytitle\par}
+\vspace{6pt}
+{\large GPT 6.3 Astra\qquad Kimi 3.1 Pro\qquad Jiang Yike\par}
+\end{center}
+
+\lead{Abstract}
+We construct a connected simple graph of uniformly bounded degree on which adding one edge strictly lowers the global survival threshold of the contact process. A finite star supports the first time scale. Along a ray, a single finite expander at each larger scale links two long lists of possible return times. Before the edge is added, a product potential controls escape from every finite truncation. After the addition, an exposure argument on one Harris diagram lets us connect the lists without assuming independence of overlapping tests.
+
+\section{The result}
+Normalize the recovery rate to one and give each oriented edge infection rate $r$. Write $\lambda_1(G)$ for the infimum of rates at which infection from one vertex survives forever with positive probability. Put $\lambda=e^{-20}$ and $\mu=(51/50)\lambda$.
+
+\lead{Theorem}
+There exist a connected simple graph $G$ on $\mathbb N$ of bounded degree and a vertex $o\ne h=0$ with $h\not\sim_G o$ such that $G^+=G+\{h,o\}$ satisfies
+
+\[\boxed{\lambda_1(G^+)\ \le\ e^{-20}\ <\ \tfrac{51}{50}e^{-20}\ \le\ \lambda_1(G).}\tag{1}\label{e1}\]
+Both graphs are connected and have bounded degree. The same inequalities hold when survival is allowed from any finite seed.
+
+\plate{gap}{The two arrows give one-sided bounds on the thresholds. Their endpoints are comparison rates.}
+Conjecture 5.3 of Pemantle and Stacey \cite{ref1} requires both the global and the local thresholds to be invariant. Failure of the first equality disproves the conjunction. We make no separate claim about invariance of the local threshold. Jung \cite{ref2} treats vertex-transitive reference graphs. The tree of Szabó and Valesin \cite{ref3} splits when its distinguished edge is deleted. Here deletion of the new edge leaves a connected graph.
+
+\clearpage
+\section{The graphical process}
+\lead{One probability space}
+For each vertex and each ordered pair of natural numbers take independent Poisson clocks, of rates $1$ and $r$ respectively. Ignore arrows on nonedges. In each unit cell a clock of rate $u$ has a Poisson count of mean $u$ and, given the count, independent uniform locations. Splitting into disjoint subintervals of lengths $t_i$ gives joint count generating function $\prod_i\exp(ut_i(z_i-1))$ by conditioning on the count. Independent cells therefore give independent increments for every finite partition. All marks are distinct and avoid the countable family of deterministic cuts used below almost surely.
+
+A path waits at a vertex over $(s,t]$ only if there is no recovery there in that interval. Jumps follow arrows at strictly increasing times. Let $X_t^A$ be the endpoints of finite such paths starting from $A$ at time zero. Path existence is measurable by countable enumeration of vertices and mark indices. Truncating paths proves absorption at the empty set. Thus the survival event is $\bigcap_{k\ge1}\{X_k^A\ne\varnothing\}$ with integer $k$.
+
+\plate{paths}{Arrows transmit infection. Crosses mark recoveries. The leaf in panel B carries the path across a possible recovery of the hub.}
+\lead{Finite propagation and seeds}
+For degree bound $\Delta$ the expected number of time-ordered witnesses of $k$ jumps by time $T$ is at most $|A|(\Delta rT)^k/k!$. Indeed, fix a walk and count tuples in distinct increasing dyadic subintervals. Independence gives the product of their mean counts even for repeated edges. Refinement and monotone convergence give $(rT)^k/k!$. Summing over walks and letting $k$ grow excludes explosion for finite $A$.
+
+Since $X_t^A$ is the union of the singleton processes, survival from finite $A$ entails survival from at least one member. For $r>0$, one can traverse any fixed finite connecting path in successive unit intervals with positive probability by requiring an arrow and no recovery at either endpoint in each interval. The independent future transfers positivity to any starting vertex. At rate zero every finite seed dies out. These observations justify both conventions in \eqref{e1}.
+
+\clearpage
+\section{Scales and finite reservoirs}
+Use the following integers, chosen before any marks are seen:
+
+\[\begin{aligned} d&=\lceil e^{1000}\rceil,& j_0&=\max\{10^{12},16\tbinom d3+1\},& J&=j_0-1,\\ b_j&=\lceil e^j\rceil,&L_0&=1,\quad L_j=b_jL_{j-1}\ (j\ge1),\\ n_j&=\lceil(\log L_j)/225\rceil,& M_j&=\lceil n_j/4\rceil,& D_j&=10n_j.\end{aligned}\tag{2}\label{e2}\]
+Since $e^j\le b_j\le2e^j$, we have $j^2\le450n_j$ and, for $j\ge j_0$,
+
+\[e^{225n_j-226-j}\le L_{j-1}\le L_j\le e^{225n_j},\qquad M_j>4\tbinom d3.\]
+Indeed $L_j>e^{225(n_j-1)}$, and $n_j\ge j$. In particular every active scale has $n_j\ge10000$.
+
+\lead{Reservoir lemma}
+For $M>4\binom d3$ there is a simple graph on $M$ vertices of maximum degree at most $2d$ satisfying
+
+\[|\partial S|\ \ge\ (d/40)\min\{|S|,M-|S|\}\quad\text{for every }S.\tag{3}\label{e3}\]
+Here each undirected edge crossing the cut counts once. To prove the lemma, take $d$ independent uniform permutations. Draw the arcs from each vertex to its images. For $|S|=s\le M/2$, $s>0$, fewer than $ds/20$ arcs leaving $S$ forces at least $k=\lceil0.95ds\rceil$ of its slots to land in $S$. The chance for specified slots is at most $(s/M)^k$ by sampling without replacement within each permutation. With $u=\log(M/s)$, the probability of a bad set of size $s$ is bounded by
+
+\[\binom Ms\binom{ds}k(s/M)^k\le\exp\{s(1+u)+ds(0.2-0.95u)\}\le e^{-dsu/2}.\]
+In fact $ds-k\le ds/20$, $\log(20e)/20<0.2$ and $u\ge\log2$. The binomial bound follows from $\binom ab\le(ea/b)^b$ for $b>0$, with the zero case immediate. Summing $2^{-ds/2}$ gives less than $1/4$. The probability of an ordered pair occurring in three permutations is at most $M^2\binom d3 M^{-3}<1/4$ after taking a union over pairs and triples.
+
+Avoid both failures. Delete loops, forget directions and merge duplicates. Each resulting cut edge accounts for at most two outward arcs, giving \eqref{e3} for small sets and then by complementation for all sets. The degree bound follows from the in- and out-degrees. Every proper nonempty cut is nonempty. Number the vertices by distance from a chosen entry, breaking ties arbitrarily, so each later vertex has an earlier neighbor.
+
+\clearpage
+\section{The graph and the bottom scale}
+Start with the ray $v_0=o,v_1,\ldots$. At each $v_j$ with $j\ge j_0$ attach a new vertex $r_j$ by one edge, then a private path of $D_j$ edges from $r_j$ to the entry $a_j$ of a reservoir $F_j$ of order $M_j$ satisfying \eqref{e3}. All new pieces are disjoint except for the prescribed identifications. At the other end of a path of $9n_\star$ edges from $o$ place the hub $h$ of a star with $Z$ leaves. This defines $G$. Add only the undirected edge $\{h,o\}$ to obtain $G^+$.
+
+\plate{graph}{The ray and its finite attachments. Circles labelled by $F_i$ denote entire graphs. The orange edge bypasses the long initial path.}
+Label block zero starting at $h=0$, along the long path to $o$, then the leaves. For $0<j<j_0$ use just $v_j$. In each active block list $a_j$, the arm up to $v_j$, and the remaining vertices of $F_j$ in the order above. These consecutive finite blocks exhaust $\mathbb N$. Both graphs are connected and their degrees are bounded by $\max(3,Z+2,2d+1)$. The original distance from $h$ to $o$ is $9n_\star>1$.
+
+\lead{Fixing the two remaining parameters}
+At rate $\lambda$ require no hub recovery during the first and last $\delta$ of a unit interval, where $0<\delta<1/2$. A leaf must avoid recovery throughout, receive an arrow from the hub in the first window and send one back in the last. The chance of this witness with at least one such leaf is
+
+\[p_Z=e^{-2\delta}\left[1-\{1-e^{-1}(1-e^{-\lambda\delta})^2\}^{Z}\right].\]
+Choose $\delta$ small, then $Z\ge1$ large, so $(L_J-1)(1-p_Z)\le e^{-4J}$. This is possible by the iterated limit. Finally choose an integer $n_\star\ge1$ so large that
+
+\[\alpha_\star(Z+1)+1\le250n_\star,\qquad \alpha_\star=1+\mu(Z+1).\tag{4}\label{e4}\]
+The star can now support the bottom scale. Its separation from the ray can be increased without affecting that witness.
+
+\clearpage
+\section{A product potential on the original graph}
+Fix $0\le r<\mu$ and truncate after $v_s$, $s\ge j_0$, retaining all attachments through level $s$. Stop at the first infection of $z=v_{s+1}$. Until then this finite process has exactly the same exit law as the infinite one, because $v_s z$ is the only edge across the cut.
+
+Index the star and the reservoirs by $i=\star,j_0,\ldots,s$. Write $C_i$ for their vertex sets, $a_\star=h$, $\alpha_j=982$ for ordinary reservoirs, and use \eqref{e4} for the star. Let $u_\star=0$ and $u_j=j$ denote attachment indices. The skeleton consists of the ray, the arms and their entries. Its distance is denoted by $\mathrm{dist}$. Vertices outside all $C_i$ and distinct from $z$ are ordinary.
+
+Give component $i$ weight $W_i=e^{130n_i}$. Set $p_i=1-e^{-\alpha_i}$ on $C_i$, $p_i(x)=e^{-18\,\mathrm{dist}(a_i,x)}$ at ordinary sites, and zero elsewhere. Add the exit component of weight $W_z=e^s$, with $p_z(z)=1/2$, $p_z(x)=e^{-18\,\mathrm{dist}(z,x)}$ at ordinary sites and zero on the attachments. For $\mathcal I=\{\star,j_0,\ldots,s,z\}$ and a configuration $A$ put
+
+\[P_i(A)=\prod_{x\in A}(1-p_i(x)),\qquad V(A)=\sum_{i\in\mathcal I}W_i(1-P_i(A)).\tag{5}\label{e5}\]
+\lead{Drift by source vertex}
+Recovery of $x\in A$ decreases $1-P_i$ by $P_i p_i(x)/(1-p_i(x))$. An arrow from $x$ to $y$ increases it by at most $P_i p_i(y)$, also when $y\in A$. Hence the contribution of $x$ to the generator applied to $V$ is bounded above by
+
+\[\sum_i W_iP_i(A)D_i(x),\qquad D_i(x)=\mu\sum_{y\sim x}p_i(y)-\frac{p_i(x)}{1-p_i(x)}.\tag{6}\label{e6}\]
+For ordinary $x$ every neighbor has value at most $e^{18}p_i(x)$, by the distance inequality, including neighbors at an entry or the exit. Since $3\mu e^{18}<1$, every term in \eqref{e6} is nonpositive.
+
+At $x\in C_i$, $e^{\alpha_i}\ge2+\mu\deg(x)$ by \eqref{e4} and $2+\mu(2d+1)<e^{982}$. Thus $D_i(x)\le-1$. At most $3^k$ ordinary vertices have distance $k$ from the entry, so the sum of their profile values over all $k\ge1$ is less than $1/2$. The product inequality $\prod(1-v)\ge1-\sum v$ for $0\le v\le1$ gives
+
+\[P_i(A)\ge\tfrac12 e^{-\alpha_i|C_i|}\ge e^{-250n_i}.\]
+For a reservoir use $982\lceil n_i/4\rceil+1\le250n_i$. The resulting negative contribution has magnitude at least $e^{-120n_i}$.
+
+\clearpage
+\section{Leakage and extinction}
+\lead{Control at an entry}
+For $x\in C_i$ only the entry $a_i$ has a neighbor outside $C_i$. All other profiles vanish on $C_i$. The distance between distinct entries is at least $9(n_i+n_k)$, and taking one step toward $a_k$ loses at most one unit. Using $P_k\le1$, the sum of the positive contributions from all other attachments is bounded by
+
+\[\mu e^{18-162n_i}\sum_{k\ne i,z}e^{-32n_k}\ \le\ 2\mu e^{18-162n_i}.\]
+Indeed $n_j\ge j$ for active $j$, and the star adds at most one to the sum. The distance to $z$ is at least $9n_i+s+1-u_i$. Its contribution is at most
+
+\[\mu e^{s-162n_i-18(s-u_i)}\le\mu e^{-161n_i},\]
+since $u_i\le\min(s,n_i)$. The two bounds add to less than $e^{-120n_i}$ even for $n_i=1$. Thus the stopped potential has nonpositive drift at every state.
+
+\lead{Passing to the infinite graph}
+In the finite box, superpose all relevant clocks. At each mark select its label with probability proportional to its rate. The conditional mean change of $V$ is its generator divided by the total rate, hence is nonpositive. Iteration from $\{h\}$ bounds the mean by $e^{130n_\star}$ at every event count. After exit, $V\ge e^s/2$. Mixing over the Poisson count and then increasing time gives
+
+\[\mathbb P_r^{\{h\}}(\text{ever reach }v_{s+1})\le2\exp(130n_\star-s).\tag{7}\label{e7}\]
+For each fixed box a unit interval has positive probability of containing no internal arrow and at least one recovery at every site. Independent repetitions rule out eternal survival confined to that box. Consequently survival probability is bounded by \eqref{e7} for every $s$. Letting $s\to\infty$ proves $\mu\le\lambda_1(G)$.
+
+\lead{The finite-word formulation}
+For clarity, Lean also passes through a rational-rate test. If survival had probability $p>0$ at $r<\mu$, choose $r<r'<\mu$. Each finite initial segment would have exit probability above $p/2$ at some finite time. A finite sum of successful chronological word probabilities already exceeds $p/2$ there. Each word has continuous mass $e^{-Ct}t^k\prod_{\ell=1}^k u_\ell/k!$, with label rates $u_\ell$ and total rate $C$. A nearby nonnegative rational below $r'$ therefore works for that segment. Padding by unused labels leaves the process unchanged. Averaging over counts supplies a fixed count with success above $p/2$, contradicting the uniform barrier as the segments grow.
+
+\clearpage
+\section{Finite-time bounds inside a reservoir}
+Work at rate $\lambda$ from now on. Fix an active level, suppress $j$ and write $n=n_j$, $M=M_j$. Use integer thresholds
+
+\[K_+=\lfloor0.99M\rfloor,\quad K=\lfloor0.98M\rfloor,\quad I=\lfloor0.01M\rfloor,\quad H=\lfloor M/2\rfloor.\]
+Let $q=e^{-970}$. On the isolated reservoir count all $M^2$ possible arrow labels, with loops and nonedges acting as identities. The total rate is $C=M+\lambda M^2$. In configuration $S$ with $k=|S|$, deaths and births have rates $k$ and $B(S)=\lambda|\partial S|$. For $0<k<K_+$, \eqref{e3} implies $qB(S)\ge k$, since $q\lambda d\ge e^{10}>4000$ and $\min(k,M-k)\ge k/100$. All drift estimates below condition on the full configuration.
+
+\lead{Downcrossing bound}
+For $0\le l<R\le K_+$ set $g(k)=q^k$ below $R$ and zero otherwise. For $0<k<R$ its expected increment per mark is at most
+
+\[C^{-1}q^{k-1}(1-q)\{k-qB(S)\}\le0.\]
+For $k\ge R$ the increment in expectation is at most $Mq^{R-1}/C$, since only a death from $R$ can contribute. Start at $k\ge R$ and freeze on reaching $l$. After $N$ marks the mean is at most $NMq^{R-1}/C$, and a hit contributes $q^l$. Averaging over $N\sim\mathrm{Pois}(Ct)$ gives
+
+\[\mathbb P_S(\text{hit }l\text{ by time }t)\le Mtq^{R-1-l}.\tag{8}\label{e8}\]
+\lead{An estimate at a prescribed time}
+Start inside $0<k<R$ and let $\tau$ be the first mark index outside this interval. Up to $\tau$ the expected count increment is $(B(S)-k)/C\ge1/(2C)$. Summing to $\tau\wedge N$ gives $\mathbb E(\tau\wedge N)\le2MC$. Thus $\mathbb P(\tau>N)\le2MC/(N+1)$ by using $N+1$ in this bound. The stopped $g$ also gives probability at most $q^k$ of exiting at zero by step $N$.
+
+On hitting $R$, apply the discrete bound of \eqref{e8} to the remaining at most $N$ marks, conditioning on the first hitting step and state. For initial $k\ge R$ use that bound directly. If $k\ge a\ge1$, mixing the three terms with $N\sim\mathrm{Pois}(Cu)$ and using $\mathbb E[1/(N+1)]=(1-e^{-Cu})/(Cu)$ yields, for $u>0$,
+
+\[\mathbb P_S(|X_u|\le l)\le 2M/u+q^a+Muq^{R-1-l}.\tag{9}\label{e9}\]
+\clearpage
+\section{Ignition and a meeting in the middle}
+\lead{A large set at the end of a trial}
+Apply \eqref{e9} with $a=1$, $u=8M$, $R=K_+$ and $l=K-1$. From the entry singleton we obtain
+
+\[\mathbb P_{\{a_j\}}(|X_{8M}|<K)\le\tfrac14+q+8M^2 q^{K_+-K}\le\tfrac12.\tag{10}\label{e10}\]
+For the arithmetic, $n/4\le M<n/4+1$ and $x-1\le\lfloor x\rfloor\le x$ give the following margins for $n\ge10000$:
+
+\[\begin{aligned} M&\le e^{n/2},&970(K_+-K)&\ge2n,\\970I&\ge n,&970(K-1-I)&\ge226n,\\&&970(K-1-H)&\ge2n.\end{aligned}\]
+For example $K-1-I\ge0.97n/4-2$ and $K_+-K\ge0.01n/4-1$. Thus the last term in \eqref{e10} is at most $8e^{-n}$. The fixed end time in \eqref{e10} will separate successive tests.
+
+\lead{Keeping a connection across a long interval}
+Put $U=e^n$. From at least $K$ vertices run for $0\le t\le e^{225n}$ and then for $U$. During the first part use \eqref{e8} with $R=K,l=I$. If the count is still above $I$ at the cut, use \eqref{e9} with $a=I,R=K,l=H$. The probability of ending with at most $H$ vertices is bounded by
+
+\[E(t)=Mtq^{K-1-I}+2M/U+q^I+MUq^{K-1-H}\le5e^{-n/2}.\tag{11}\label{e11}\]
+The displayed margins bound the four terms by $e^{-n/2}$, $2e^{-n/2}$, $e^{-n}$ and $e^{-n/2}$ respectively.
+
+Take two sets $A,B$ of size at least $K$ at opposite ends of four consecutive intervals of lengths $t,U,U,s$, with $s,t\le e^{225n}$. Propagate $A$ forward to the central cut and explore ancestors of $B$ backwards to that cut. Reversing time reverses each arrow and leaves recoveries fixed in type. This preserves the law because opposite directions have equal rates. Pathwise, reversing each step gives exactly the preimages connected to $B$. If both sets at the cut have more than $H$ elements, they intersect. Concatenation and \eqref{e11} give
+
+\[\mathbb P\big((A,0)\not\to(B,t+2U+s)\big)\le E(t)+E(s)\le e^{-n/4}.\tag{12}\label{e12}\]
+This bound is uniform over the two endpoint sets. Eventually they will be random, so we must specify exactly which information determines them.
+
+\clearpage
+\section{Aligned blocks and safe anchors}
+On $G^+$ we use the new edge and ignore the long initial path. An anchor $m$ means $(h,m)$ for integer $m\ge0$. A level-$j$ block consists of anchors in $[aL_j,(a+1)L_j)$ for an integer $a\ge0$. Its output is failure or a roster of distinct anchors, each earlier one connected to every later one. At level $J$, retain all anchors if the star witness succeeds across every consecutive pair, and fail otherwise. The failure probability is at most $e^{-4J}$ by the choice of $Z$.
+
+Consider $j\ge j_0$ with $b_j$ children of length $L=L_{j-1}$. Write $\rho_j=(j-1)^{-8}$, $w_j=\rho_j-j^{-8}$. Around $m$ reserve the offsets $[j^{-8},\rho_j]$ for outward arrows along $h,o,\ldots,v_j,r_j$, and the reflected offsets for the inward route. Interiors are disjoint across levels and anchors. Endpoints may be treated as half-open.
+
+\plate{windows}{The short route uses only its own arrow windows. In panel B, $A,B$ are the sets after ignition and $c$ is the end boundary of the earlier child.}
+\lead{Safety costs}
+Declare $m$ safe if the $j+2$ vertices $h,v_0,\ldots,v_j$ have no recovery within distance $\rho_j$ of $m$. Skip the first anchor of each child, which will never be selected. The remaining windows lie in that child. Their failure indicators are independent over anchors with means at most $2(j+2)\rho_j$. For the number $Y$ of unsafe anchors, the exponential moment at one gives
+
+\[\mathbb P(Y>L/j^2)\le\exp\{-L/j^2+2(e-1)(j+2)\rho_j L\}\le e^{-L/(2j^2)}.\tag{13}\label{e13}\]
+Here $1+p(e-1)\le e^{p(e-1)}$ and $4(e-1)(j+2)j^2\le(j-1)^8$. We apply \eqref{e13} before conditioning on rosters. Those rosters can depend on exactly the same recoveries.
+
+\clearpage
+\section{Scheduling the trials}
+Reveal the child rosters and safety flags. Assume that every successful child has at least $L/2$ anchors, as verified below, and each child satisfies $Y\le L/j^2$. Fix two consecutive successful children in time order. From the earlier roster take the last $s_j$ positions and from the later roster the first $s_j$, where
+
+\[s_j=\lceil4L/j^2\rceil,\quad g=20n+16M+10,\quad b=\lceil2U+40n+32M+10\rceil.\]
+Delete unsafe anchors and the first and last $b$ slots of each child. At least $L/j^2$ candidates remain per side. Indeed $j\le n$, $L\ge e^{223n}$ by \eqref{e2}, $b\le3e^n$ and $g\le50n$, so $2b\le L/j^2$. Greedily select from left to right on the earlier side and from right to left on the later side, discarding distances less than $g$ after each choice. Each choice consumes at most $g$ integers. Thus a schedule exists with
+
+\[m_j=\left\lfloor L/(j^2g)\right\rfloor\quad\text{trials on each side}.\tag{14}\label{e14}\]
+\lead{A single trial}
+Split the outward window into $j+2$ equal parts. Require one or more arrows along the corresponding step in each part and no recovery at $r_j$ throughout that window. Safety covers all preceding vertices. In the next $10n$ consecutive unit intervals cross the private path one edge per interval, requiring the indicated arrow and no recovery at either endpoint. Then use only $F_j$ for $8M$ and demand at least $K$ infected sites at the end. Reverse time and arrows for the other side. The duration $\rho_j+10n+8M$ is less than $g$ and, even with a buffer $U$, less than $b$.
+
+By \eqref{e10} and independent increments, the conditional success probability is bounded below by $p$, where
+
+\[A_j=e^{-w_j}(1-e^{-\lambda w_j/(j+2)})^{j+2},\qquad p=\tfrac12 A_j[e^{-2}(1-e^{-\lambda})]^{10n}.\]
+To check the count, $j^{-16}\le w_j\le1$ and $1-e^{-x}\ge xe^{-x}$ imply $-\log A_j\le2+(j+2)(20+17\log(j+2))\le n/4$. Also $\log m_j\ge225n-226-j-\log(100j^2n)\ge225n-n/4$. For these margins use $\log(j+2)\le j/10^5$ for $j\ge10^{12}$, $\log n\le\sqrt n$ and $j^2\le450n$. Hence
+
+\[m_jp\ge\tfrac12\exp\{(225-1/2-220-10\lambda)n\}\ge e^{4n}.\tag{15}\label{e15}\]
+\clearpage
+\section{What may be revealed}
+\lead{Independence on one diagram}
+To justify the conditioning above, expose in the parent interval the star clocks, the recovery clocks on $h,v_0,\ldots,v_j$, and all lower active levels' private clocks and assigned short-route arrow windows. This determines the child outputs and safety flags by recursion. A lower level uses only its own arm and reservoir after leaving the ray. Arrows on a shared segment of the ray or on the new edge are read in disjoint windows at different levels. Thus all current short-route arrow increments and all private clocks of level $j$, including recovery at $r_j$, retain their joint law.
+
+More explicitly, there are finitely many child rosters, safety patterns and possible schedules in a fixed parent. Cut each relevant clock at every potential endpoint, including all substeps. On each resulting cell keep the local marks, reading a repeated query from the same cell. Group reservoir marks in chronological order to obtain a map from input subsets to output subsets. A forward map and its reverse are functions of the same marks. Different time cells or disjoint families of clocks are independent. All choices of schedule can be fixed as functions of the finite lower output, so the preceding independence applies on each of its positive-mass fibers.
+
+\lead{First successes from opposite ends}
+Given this lower output, the prescribed tests on either side occupy disjoint intervals. By \eqref{e15} the probability that a given side has no success is at most $(1-p)^{m_j}\le\exp(-e^{4n})$. On success record only the first successful index from each end and its set $A$ or $B$. For fixed indices and sets the event requires the failures preceding the two successes and the specified successful readouts. It places no condition on later tests in either scan.
+
+In particular the intervening reservoir marks are untouched. Let $c$ be the right boundary of the earlier child. The two successful endpoints are at least $U$ from $c$ by the margins. Their separation splits into $t,U,U,s$ with $0\le s,t\le L_j\le e^{225n}$. Apply \eqref{e12} for each record and sum with its probability. Its successful meeting, together with the two routes, witnesses an actual path between the anchors. For a specified child and its next successful neighbor the probability of a missing required link, with all safety budgets met, is at most
+
+\[2\exp(-e^{4n})+e^{-n/4}\le e^{-n/5}.\tag{16}\label{e16}\]
+The final inequality uses $3\le e^{n/20}$. Other pairs may reuse those same clocks. We bound each failure separately and take a union.
+
+The distinction between a bridge and its witness matters here. A test may register any meeting that connects the two routes. The first-success event estimates a subset of these meetings. Recording more connections can only help the deterministic assembly.
+
+\clearpage
+\section{Recursion and survival}
+Record every scheduled pair of safe anchors whose two routes and intervening reservoir maps certify a connection. Join the increasing pairs inside each child roster and these recorded pairs, then take transitive closure. At level $j>J$ accept any chain of at least $N_j$ anchors, retaining zero whenever the first child retained it. Fix a choice from the finite outputs and fail if none exists. Use
+
+\[N_J=L_J,\qquad N_j=(b_j-1)(N_{j-1}-2s_j).\]
+The recursion is well defined. As long as $N_{j-1}\ge L/2$, we have $2s_j<L/2$ and the loss of density is at most $b_j^{-1}+2s_j/L\le e^{-j}+10/j^2$. Its sum for $j>J$ is at most $e^{-J}/(e-1)+10/J<1/2$. Induction gives $N_j\ge L_j/2$ throughout.
+
+\plate{recursion}{A possible chain across one failed child. Circles denote representative anchors, with the roster sizes suppressed.}
+If at most one child fails, all safety budgets hold and each successive pair of successful children is linked, trim each successful roster between its incoming and outgoing anchors. The incoming choice is among its first $s_j$ entries and the outgoing among its last $s_j$. Keep the whole free end on each outer child. This constructs a qualifying chain. All decisions use only marks in the parent interval and finite observations, so different siblings are independent. The path implications hold simultaneously outside a countable union of null events.
+
+Let $f_j$ be the supremum of failure probabilities over level-$j$ blocks. Two failed children, excess unsafe counts and missing links cover failure. By \eqref{e13} and \eqref{e16},
+
+\[f_j\le b_j^2 f_{j-1}^2+b_j e^{-L/(2j^2)}+b_j e^{-n_j/5}.\tag{17}\label{e17}\]
+If $f_{j-1}\le e^{-4(j-1)}$, the right side is at most $4e^{8-6j}+4e^{-5j}\le e^{-4j}$ since $L/(2j^2),n_j/5\ge6j$. The star starts the induction. All blocks starting at zero succeed simultaneously with probability at least $1-\sum_{j\ge J}e^{-4j}\ge3/4$. No independence across levels is needed. Zero is retained, and reachable anchors are unbounded since $N_j\to\infty$. Absorption implies survival. Thus $\lambda_1(G^+)\le\lambda$. Combining with \eqref{e7} proves \eqref{e1} and the finite-seed assertion.\hfill$\square$
+
+\clearpage
+\section{Correspondence with the formal proof}
+\plate{logic}{Logical dependencies of the argument. The two estimates use the same family of graphs. The upper estimate determines a suitable star size.}
+The root file Submission.lean exports the hub theorem and the finite-seed theorem. The statement quantifies over simple graphs on the natural numbers, fixes the hub at zero, gives degree bounds for both graphs and specifies the augmented adjacency relation for every pair. The threshold is an extended nonnegative infimum over real rates. The numeral $1.02$ denotes the exact rational $51/50$.
+
+In the formal recursion the bridge roster may include paths beyond the first-success witnesses. The scan bounds a sufficient event, and the failure cover uses an inclusion. The formal lower bound applies at every rate strictly below $\mu$. Neither endpoint requires a critical-point survival assertion.
+
+\lead{Research credits}
+The project team reports the following roles. GPT 6.3 Astra conducted the mathematical research, proof derivation and Lean formalization. Kimi 3.1 Pro prepared the natural-language proof, checked the work and maintained the repository. Doubao Work provided the verification harness. Jiang Yike led the research and performed human verification. The machine checks concern the Lean declarations. The prose and its interpretation remain subject to mathematical review.
+
+\begin{thebibliography}{3}\small
+\bibitem{ref1}\href{https://www2.math.upenn.edu/~pemantle/papers/stacey.pdf}{R. Pemantle and A. M. Stacey. The branching random walk and contact process on Galton--Watson and nonhomogeneous trees. Annals of Probability 29 (2001), 1563--1590. Conjecture 5.3, p. 1589.}
+\bibitem{ref2}\href{https://arxiv.org/abs/math/0405045}{P. Jung. The critical value of the contact process with added and removed edges. Journal of Theoretical Probability 18 (2005), 949--955.}
+\bibitem{ref3}\href{https://arxiv.org/abs/1601.06564}{R. Szabó and D. Valesin. From survival to extinction of the contact process by the removal of a single edge. Electronic Communications in Probability 21 (2016), paper 54, 1--8.}
+\end{thebibliography}
+\end{document}
