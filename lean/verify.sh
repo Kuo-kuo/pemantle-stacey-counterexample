@@ -12,7 +12,7 @@ python3 tools/bootstrap.py
 { lean --version; lake --version; git --version; } | tee "$out/versions.log"
 grep -q 'version 4.19.0,' "$out/versions.log"
 lake build 2>&1 | tee "$out/build.log"
-lake env lean --root=.. -o .lake/build/lib/lean/Submission.olean ../Submission.lean 2>&1 | tee "$out/submission.log"
+lake env lean -o .lake/build/lib/lean/Submission.olean Submission.lean 2>&1 | tee "$out/submission.log"
 for item in Kernel Statement Scope; do
   lake env lean "audit/$item.lean" >"$out/${item,,}.log" 2>&1 || { tail -20 "$out/${item,,}.log"; exit 1; }
 done
