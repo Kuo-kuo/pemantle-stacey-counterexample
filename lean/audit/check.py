@@ -9,10 +9,11 @@ if not __debug__:
 out = Path(sys.argv[1] if len(sys.argv) > 1 else 'logs')
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 theorems = list(all_theorems())
-exports = re.findall(r'^theorem (\S+)', Path('Submission.lean').read_text(), re.M)
+submission = Path('../Submission.lean')
+exports = re.findall(r'^theorem (\S+)', submission.read_text(), re.M)
 assert len(exports) == 2 and len(set(theorems)) == len(theorems) > 0
 modules = {'PS.' + p.stem for p in Path('PS').glob('*.lean')} | {'PS', 'Submission'}
-for path in sorted(Path('.').glob('*.lean')) + sorted(Path('PS').glob('*.lean')) + sorted(Path('audit').glob('*.lean')):
+for path in [submission] + sorted(Path('.').glob('*.lean')) + sorted(Path('PS').glob('*.lean')) + sorted(Path('audit').glob('*.lean')):
     src = path.read_text()
     assert not re.search(r'\b(?:sorry|admit|axioms?Decl|sorryAx|native_decide|implemented_by|extern)\b', src), path
     assert not re.search(r'^\s*(?:(?:private|protected)\s+)?(?:unsafe|axiom|axioms)\s+', src, re.M), path

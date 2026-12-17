@@ -1,6 +1,6 @@
 # Lean formalization
 
-[Submission.lean](Submission.lean) exports:
+[Submission.lean](../Submission.lean) exports:
 
 - `pemantle_stacey_conjecture_5_3_counterexample`
 - `pemantle_stacey_conjecture_5_3_counterexample_finite_seed`
@@ -12,7 +12,7 @@ The original archive reported audits covering 1,875 library theorems and both pu
 ```sh
 python3 tools/bootstrap.py
 lake build
-lake env lean Submission.lean
+lake env lean --root=.. ../Submission.lean
 # Expanded coverage and axiom audit:
 bash verify.sh
 ```
